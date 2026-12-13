@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
 ### Added
 
 - First version of the Anglian Water integration: one device per smart water meter (meter reading, yesterday's consumption, latest hourly consumption, yesterday's water cost), read from the Anglian Water cloud.
@@ -28,4 +30,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices (weather station, plug, light, switch, motion sensor, camera) and the Open-Meteo example.
 
-[Unreleased]: https://github.com/gboulvin/gladys-anglian-water/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-anglian-water/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-anglian-water/releases/tag/v1.1.0
