@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b4f8a"/>
+      <stop offset="1" stop-color="#0a7fb8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <path d="M0 440 Q100 410 200 440 T400 440 T600 440 T800 440 V534 H0Z" fill="#ffffff" fill-opacity="0.12"/>
+  <path d="M0 475 Q100 445 200 475 T400 475 T600 475 T800 475 V534 H0Z" fill="#ffffff" fill-opacity="0.12"/>
+  <path d="M400 60 C400 60 300 180 300 245 a100 100 0 0 0 200 0 C500 180 400 60 400 60Z" fill="#ffffff"/>
+  <rect x="352" y="215" width="96" height="56" rx="8" fill="#0b4f8a"/>
+  <g fill="#ffffff" font-family="monospace" font-size="30" font-weight="bold" text-anchor="middle">
+    <text x="376" y="256">0</text><text x="400" y="256">7</text><text x="424" y="256">3</text>
+  </g>
+  <text x="400" y="378" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="bold" text-anchor="middle">Anglian Water</text>
+  <text x="400" y="420" fill="#d6ecfa" font-family="Arial, Helvetica, sans-serif" font-size="28" text-anchor="middle">Smart meter</text>
+</svg>

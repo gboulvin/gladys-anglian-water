@@ -3,177 +3,268 @@
   "type": "device",
   "name": "Anglian Water",
   "description": {
-    "en": "Anglian Water smart water meter: hourly and daily consumption",
-    "fr": "Intégration Anglian Water pour Gladys Assistant.",
-    "de": "Anglian Water-Integration für Gladys Assistant.",
-    "es": "Integración de Anglian Water para Gladys Assistant."
+    "en": "Anglian Water smart meter: hourly and daily water consumption",
+    "fr": "Compteur d'eau intelligent Anglian Water : consommation horaire et quotidienne",
+    "de": "Anglian Water Smart Meter: stündlicher und täglicher Wasserverbrauch",
+    "es": "Contador inteligente de Anglian Water: consumo de agua por hora y por día"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-anglian-water:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-anglian-water/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Needs an Anglian Water account with a smart meter, its account number (see your bill) and a refresh token of your My Account session. The e-mail sign-in itself is not handled here.",
+        "fr": "Nécessite un compte Anglian Water avec compteur intelligent, son numéro de compte (voir la facture) et un jeton de rafraîchissement de votre session My Account. La connexion par e-mail n'est pas gérée ici.",
+        "de": "Erforderlich: ein Anglian-Water-Konto mit Smart Meter, die Kontonummer (siehe Rechnung) und ein Refresh-Token Ihrer My-Account-Sitzung. Die Anmeldung per E-Mail erfolgt hier nicht.",
+        "es": "Requiere una cuenta de Anglian Water con contador inteligente, su número de cuenta (véase la factura) y un token de actualización de su sesión My Account. El inicio de sesión por correo no se gestiona aquí."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/anglian_water/",
+          "label": {
+            "en": "Home Assistant documentation",
+            "fr": "Documentation Home Assistant",
+            "de": "Home-Assistant-Dokumentation",
+            "es": "Documentación de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "account_number",
+      "type": "text",
+      "label": {
+        "en": "Account number",
+        "fr": "Numéro de compte",
+        "de": "Kontonummer",
+        "es": "Número de cuenta"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "The account number printed on your latest bill.",
+        "fr": "Le numéro de compte indiqué sur votre dernière facture.",
+        "de": "Die Kontonummer auf Ihrer letzten Rechnung.",
+        "es": "El número de cuenta de su última factura."
+      },
+      "placeholder": {
+        "en": "e.g. 123456789",
+        "fr": "ex. 123456789",
+        "de": "z. B. 123456789",
+        "es": "p. ej. 123456789"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "refresh_token",
+      "type": "secret",
+      "label": {
+        "en": "Refresh token",
+        "fr": "Jeton de rafraîchissement",
+        "de": "Refresh-Token",
+        "es": "Token de actualización"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "OAuth refresh token of your Anglian Water My Account session.",
+        "fr": "Jeton OAuth de rafraîchissement de votre session Anglian Water My Account.",
+        "de": "OAuth-Refresh-Token Ihrer Anglian-Water-My-Account-Sitzung.",
+        "es": "Token OAuth de actualización de su sesión de Anglian Water My Account."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds. The meter data lags by about a day.",
+        "fr": "Fréquence de lecture du cloud, en secondes. Les données du compteur ont environ un jour de retard.",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden. Die Zählerdaten hinken etwa einen Tag hinterher.",
+        "es": "Con qué frecuencia se lee la nube, en segundos. Los datos del contador llevan un día de retraso."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 3600,
+      "min": 900,
+      "max": 21600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_reading",
+      "label": {
+        "en": "New meter reading",
+        "fr": "Nouveau relevé du compteur",
+        "de": "Neue Zählerablesung",
+        "es": "Nueva lectura del contador"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The meter reported a newer reading than the last one seen.",
+        "fr": "Le compteur a remonté un relevé plus récent que le dernier connu.",
+        "de": "Der Zähler hat eine neuere Ablesung als die letzte bekannte gemeldet.",
+        "es": "El contador ha informado de una lectura más reciente que la última conocida."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "reading",
+          "type": "number",
+          "label": {
+            "en": "Meter reading",
+            "fr": "Relevé du compteur",
+            "de": "Zählerstand",
+            "es": "Lectura del contador"
+          }
+        },
+        {
+          "key": "consumption",
+          "type": "number",
+          "label": {
+            "en": "Latest consumption (L)",
+            "fr": "Dernière consommation (L)",
+            "de": "Letzter Verbrauch (L)",
+            "es": "Último consumo (L)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "data_delayed",
+      "label": {
+        "en": "Meter data delayed",
+        "fr": "Données du compteur en retard",
+        "de": "Zählerdaten verzögert",
+        "es": "Datos del contador retrasados"
+      },
+      "description": {
+        "en": "No new reading for more than four days: the meter or the service may have a problem.",
+        "fr": "Aucun nouveau relevé depuis plus de quatre jours : le compteur ou le service a peut-être un souci.",
+        "de": "Seit mehr als vier Tagen keine neue Ablesung: Zähler oder Dienst könnten gestört sein.",
+        "es": "Sin nuevas lecturas desde hace más de cuatro días: el contador o el servicio pueden tener un problema."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "days_behind",
+          "type": "number",
+          "label": {
+            "en": "Days behind",
+            "fr": "Jours de retard",
+            "de": "Tage Verzug",
+            "es": "Días de retraso"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_data",
+      "label": {
+        "en": "Refresh water data",
+        "fr": "Rafraîchir les données d'eau",
+        "de": "Wasserdaten aktualisieren",
+        "es": "Actualizar datos de agua"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the Anglian Water cloud now (at most once a minute).",
+        "fr": "Lit le cloud Anglian Water maintenant (au plus une fois par minute).",
+        "de": "Liest die Anglian-Water-Cloud jetzt (höchstens einmal pro Minute).",
+        "es": "Lee la nube de Anglian Water ahora (como máximo una vez por minuto)."
+      },
+      "timeout_seconds": 60,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "meters",
+          "type": "number",
+          "label": {
+            "en": "Meters found",
+            "fr": "Compteurs trouvés",
+            "de": "Gefundene Zähler",
+            "es": "Contadores encontrados"
+          }
+        },
+        {
+          "key": "yesterday_consumption",
+          "type": "number",
+          "label": {
+            "en": "Yesterday consumption (L)",
+            "fr": "Consommation d'hier (L)",
+            "de": "Verbrauch gestern (L)",
+            "es": "Consumo de ayer (L)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "water_usage",
+      "label": {
+        "en": "Water consumption",
+        "fr": "Consommation d'eau",
+        "de": "Wasserverbrauch",
+        "es": "Consumo de agua"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Yesterday's consumption, meter reading, weekly chart and data freshness.",
+        "fr": "Consommation d'hier, relevé du compteur, graphique hebdomadaire et fraîcheur des données.",
+        "de": "Verbrauch von gestern, Zählerstand, Wochendiagramm und Aktualität der Daten.",
+        "es": "Consumo de ayer, lectura del contador, gráfico semanal y actualidad de los datos."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 60
     }
-  ]
+  ],
+  "countries": ["GB"]
 }
