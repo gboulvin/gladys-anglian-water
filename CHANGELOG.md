@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Anglian Water integration, created from the Gladys JavaScript template.
+- First version of the Anglian Water integration: one device per smart water meter (meter reading, yesterday's consumption, latest hourly consumption, yesterday's water cost), read from the Anglian Water cloud.
+- Scene triggers `new_reading` and `data_delayed`, scene action `refresh_data`, and the `water_usage` dashboard widget.
+- Manifest texts and documentation in English, French, German and Spanish; integration limited to the United Kingdom (`GB`), cloud transport only.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked: `0.16.1` is already the latest release.
+
+### Removed
+
+- The template demo devices (weather station, plug, light, switch, motion sensor, camera) and the Open-Meteo example.
 
 [Unreleased]: https://github.com/gboulvin/gladys-anglian-water/commits/main
