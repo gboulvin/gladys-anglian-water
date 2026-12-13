@@ -44,7 +44,7 @@
     },
     {
       "key": "account_number",
-      "type": "text",
+      "type": "string",
       "label": {
         "en": "Account number",
         "fr": "Numéro de compte",

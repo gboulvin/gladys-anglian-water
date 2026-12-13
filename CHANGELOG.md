@@ -20,6 +20,10 @@ the notes of the version's GitHub Release.
 
 - `@gladysassistant/integration-sdk` checked: `0.16.1` is already the latest release.
 
+### Fixed
+
+- The `account_number` configuration field now uses the `string` type, as the store requires (it refused `text`).
+
 ### Removed
 
 - The template demo devices (weather station, plug, light, switch, motion sensor, camera) and the Open-Meteo example.
