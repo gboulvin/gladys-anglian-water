@@ -21,6 +21,10 @@ const ACCOUNT_ID_SECRET = 'd8ssmJ1c$qZq441%nC^u0!P!w96K@RdF';
 const USER_AGENT =
   'Mozilla/5.0 (Linux; Android 14; Pixel 4 XL) AppleWebKit/537.36 Mobile Safari/537.36';
 
+// `fetch` alone waits up to 5 minutes for a silent server: every request
+// gives up after this deadline.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 export const GRANULARITY = { HOURLY: '10', DAILY: '20' };
 
 // Smart meters publish with about a day of lag, up to four days in some areas.
@@ -127,6 +131,7 @@ export function createClient({
     if (!currentRefreshToken) throw new Error('No Anglian Water refresh token configured');
     const response = await fetchImpl(TOKEN_URL, {
       method: 'POST',
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': USER_AGENT },
       body: new URLSearchParams({
         grant_type: 'refresh_token',
@@ -149,6 +154,7 @@ export function createClient({
   async function get(path) {
     await ensureToken();
     const response = await fetchImpl(`${API_BASE}${path}`, {
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       headers: {
         Authorization: `Bearer ${accessToken}`,
         'Ocp-Apim-Subscription-Key': SUBSCRIPTION_KEY,
@@ -177,7 +183,9 @@ export function createClient({
         costs = await get(
           `${accountPath()}/cost/usage/smart?frequency=${GRANULARITY.HOURLY}&start=${iso(start)}&end=${iso(end)}`,
         );
-      } catch {
+      } catch (err) {
+        // A silent server is not a tariff without costs.
+        if (err?.name === 'TimeoutError') throw err;
         // Costs only exist for some tariffs: consumption still matters.
       }
       return summarizeUsage(usage, costs, now());
