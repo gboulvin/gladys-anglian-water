@@ -76,3 +76,33 @@ test('a missing cost endpoint does not fail the read', async () => {
   });
   assert.equal((await client.fetchMeters()).get('SN1').yesterdayWaterCost, null);
 });
+
+test('every request of the client carries a deadline', async () => {
+  const fetchImpl = fakeFetch();
+  const client = createClient({
+    refreshToken: 'RT1',
+    accountNumber: '1',
+    fetchImpl,
+    now: () => NOW,
+  });
+  await client.fetchMeters();
+  assert.equal(fetchImpl.calls.length, 3);
+  for (const call of fetchImpl.calls) assert.ok(call.init.signal instanceof AbortSignal, call.url);
+});
+
+test('a timed-out cost request is an error, not a tariff without costs', async () => {
+  const base = fakeFetch();
+  const fetchImpl = async (url, init) => {
+    if (url.includes('/cost/usage/')) {
+      throw new DOMException('The operation was aborted due to timeout', 'TimeoutError');
+    }
+    return base(url, init);
+  };
+  const client = createClient({
+    refreshToken: 'RT1',
+    accountNumber: '1',
+    fetchImpl,
+    now: () => NOW,
+  });
+  await assert.rejects(client.fetchMeters(), { name: 'TimeoutError' });
+});
