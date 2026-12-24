@@ -1,6 +1,6 @@
 {
   "name": "gladys-anglian-water",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Anglian Water smart meter integration for Gladys Assistant.",
   "type": "module",
